@@ -671,6 +671,19 @@
     font-size: 0.8rem;
     color: var(--midgray);
   }
+  /* wide modal + paired photo grid (photography) */
+  .modal-box.modal-wide { max-width: 1600px; }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .photo-grid .modal-gallery-item img { aspect-ratio: auto; }
+  @media (max-width: 1000px) {
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+
   .modal-tags { margin-bottom: 1rem; }
   .modal-tag {
     display: inline-block;
@@ -1431,7 +1444,7 @@
 
 <!-- Photography -->
 <div class="modal-overlay" id="modal-photography" onclick="handleOverlayClick(event, 'modal-photography')">
-  <div class="modal-box">
+  <div class="modal-box modal-wide">
     <div class="modal-header">
       <h3>📷 Photography</h3>
       <button class="modal-close" onclick="closeModal('modal-photography')" aria-label="Close">×</button>
@@ -1440,71 +1453,109 @@
       <div class="modal-desc">
         A collection of film and digital photography. Most of these were shot on <strong>35mm FUJIFILM 400 Color Negative Film</strong>
         using a <strong>Canon AE-1 Program</strong> and a <strong>Minolta Explorer Freedom Zoom</strong> point-and-shoot,
-        with additional digital work.
+        with additional digital work. Several are shown as before-and-after pairs — the raw scan on the left,
+        and the version color corrected and tweaked in <strong>Adobe Lightroom</strong> on the right.
       </div>
       <div class="modal-tags">
         <span class="modal-tag">35mm Film</span>
         <span class="modal-tag">FUJIFILM 400</span>
         <span class="modal-tag">Canon AE-1 Program</span>
         <span class="modal-tag">Minolta Explorer Freedom Zoom</span>
+        <span class="modal-tag">Adobe Lightroom</span>
         <span class="modal-tag">Digital</span>
       </div>
-      <div class="modal-gallery" style="grid-template-columns: 1fr; gap: 1.5rem;">
+      <div style="font-family:var(--font-head);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:0.85rem;">Before &amp; After — Lightroom Edits</div>
+      <div class="photo-grid">
+
         <div class="modal-gallery-item">
-          <img src="images/photography/57720655.jpg" alt="Portrait" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Canon AE-1 Program — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720547.jpg" alt="Dock — original scan" loading="lazy">
+          <div class="img-label"><strong>Original scan</strong> — Minolta Explorer Freedom Zoom, FUJIFILM 400 (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720537.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720547-lightroom.jpg" alt="Dock — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <img src="images/photography/57720544.jpg" alt="Playground — original scan" loading="lazy">
+          <div class="img-label"><strong>Original scan</strong> — Minolta Explorer Freedom Zoom, FUJIFILM 400 (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720538.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720544-lightroom.jpg" alt="Playground — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <img src="images/photography/57720565.jpg" alt="E Jefferson St — original scan" loading="lazy">
+          <div class="img-label"><strong>Original scan</strong> — Minolta Explorer Freedom Zoom, FUJIFILM 400 (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720544.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720565-lightroom.jpg" alt="E Jefferson St — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <img src="images/photography/57720569.jpg" alt="Railroad bridge — original scan" loading="lazy">
+          <div class="img-label"><strong>Original scan</strong> — Minolta Explorer Freedom Zoom, FUJIFILM 400 (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720545.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720569-lightroom.jpg" alt="Railroad bridge — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <img src="images/photography/57720570.jpg" alt="Railroad bridge from the bank — original scan" loading="lazy">
+          <div class="img-label"><strong>Original scan</strong> — Minolta Explorer Freedom Zoom, FUJIFILM 400 (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720546.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720570-lightroom.jpg" alt="Railroad bridge from the bank — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <img src="images/photography/SAM_0205.jpg" alt="Forest road — original" loading="lazy">
+          <div class="img-label"><strong>Original</strong> — 2011 Samsung digital camera</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720547.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/SAM_0205-lightroom.jpg" alt="Forest road — Lightroom edit" loading="lazy">
+          <div class="img-label"><strong>Edited</strong> — color corrected and tweaked in Adobe Lightroom</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:0.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-family:var(--font-head);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:0.85rem;">More Photography</div>
+      <div class="photo-grid">
+        <div class="modal-gallery-item">
+          <img src="images/photography/57720655.jpg" alt="Portrait" loading="lazy">
+          <div class="img-label">Canon AE-1 Program — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720551.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720537.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720560.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720538.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720563.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720545.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720565.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720546.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720569.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720551.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/57720570.jpg" alt="Film photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a Minolta Explorer Freedom Zoom point-and-shoot — FUJIFILM 400 Color Negative Film (35mm)</div>
+          <img src="images/photography/57720560.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
         <div class="modal-gallery-item">
-          <img src="images/photography/SAM_0205.jpg" alt="Digital photo" loading="lazy" style="aspect-ratio:auto;">
-          <div class="img-label">Shot on a 2011 Sony digital camera</div>
+          <img src="images/photography/57720563.jpg" alt="Film photo" loading="lazy">
+          <div class="img-label">Minolta Explorer Freedom Zoom — FUJIFILM 400 Color Negative Film (35mm)</div>
         </div>
       </div>
     </div>
