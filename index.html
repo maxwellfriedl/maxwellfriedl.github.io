@@ -677,11 +677,128 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem 1.5rem;
+    align-items: start;
     margin-bottom: 1.5rem;
   }
   .photo-grid .modal-gallery-item img { aspect-ratio: auto; }
   @media (max-width: 1000px) {
     .photo-grid { grid-template-columns: 1fr; }
+  }
+  .photo-section-title {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.85rem;
+  }
+  .photo-section-title.divided {
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .photo-section-intro {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin: -0.35rem 0 1.1rem;
+    max-width: 820px;
+  }
+  .photo-grid .img-label { line-height: 1.6; }
+  .photo-grid .img-label strong { color: var(--navy); }
+  .photo-meta {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.74rem;
+    color: var(--midgray);
+    letter-spacing: 0.02em;
+  }
+
+  /* concert photography slideshow */
+  .slideshow {
+    position: relative;
+    background: #0b1420;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+  }
+  .slideshow-track { position: relative; height: min(72vh, 780px); }
+  .slideshow-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s;
+  }
+  .slideshow-slide.active { opacity: 1; visibility: visible; }
+  .slideshow-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .slideshow-slide figcaption { display: none; }
+  .slideshow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px; height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--navy);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .slideshow-btn:hover { background: #fff; }
+  .slideshow-btn.prev { left: 12px; }
+  .slideshow-btn.next { right: 12px; }
+  .slideshow-counter {
+    position: absolute;
+    top: 12px; right: 12px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .slideshow-caption {
+    font-size: 0.84rem;
+    color: var(--gray);
+    line-height: 1.6;
+    min-height: 2.7em;
+    margin-bottom: 0.6rem;
+  }
+  .slideshow-caption strong { color: var(--navy); }
+  .slideshow-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 1.75rem;
+  }
+  .slideshow-dot {
+    width: 10px; height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+  }
+  .slideshow-dot.active { background: var(--blue); }
+  @media (max-width: 600px) {
+    .slideshow-track { height: 60vh; }
+    .slideshow-btn { width: 36px; height: 36px; font-size: 1.3rem; }
   }
 
   .modal-tags { margin-bottom: 1rem; }
@@ -881,8 +998,8 @@
 
         <div class="card-title">Photography</div>
         <div class="card-desc">
-          Film and digital photography — 35mm color negative film shot on a Canon AE-1 Program
-          and a Minolta point-and-shoot, plus digital work.
+          Film and digital photography — 35mm film shot on a Canon AE-1 Program and a Minolta
+          point-and-shoot, digital work on a Canon EOS R50, and a concert photography album.
         </div>
         <button class="card-link" onclick="openModal('modal-photography')">
           View photos
@@ -1451,20 +1568,125 @@
     </div>
     <div class="modal-body">
       <div class="modal-desc">
-        A collection of film and digital photography. Most of these were shot on <strong>35mm FUJIFILM 400 Color Negative Film</strong>
-        using a <strong>Canon AE-1 Program</strong> and a <strong>Minolta Explorer Freedom Zoom</strong> point-and-shoot,
-        with additional digital work. Several are shown as before-and-after pairs — the raw scan on the left,
-        and the version color corrected and tweaked in <strong>Adobe Lightroom</strong> on the right.
+        A collection of film and digital photography. Film work is shot on 35mm stock — <strong>FUJIFILM 400</strong>,
+        <strong>Kodak Gold 200</strong> and <strong>Kodak UltraMax 400</strong> — using a <strong>Canon AE-1 Program</strong>
+        and a <strong>Minolta Explorer Freedom Zoom</strong> point-and-shoot. Digital work is shot on a <strong>Canon EOS R50</strong>
+        and edited in <strong>Adobe Lightroom</strong>. Camera settings are listed wherever the original file metadata recorded them.
+        Several film photos are shown as before-and-after pairs — the raw scan on the left, and the version color corrected
+        in Lightroom on the right.
       </div>
       <div class="modal-tags">
+        <span class="modal-tag">Concert Photography</span>
+        <span class="modal-tag">Street Photography</span>
         <span class="modal-tag">35mm Film</span>
         <span class="modal-tag">FUJIFILM 400</span>
+        <span class="modal-tag">Kodak Gold 200</span>
+        <span class="modal-tag">Kodak UltraMax 400</span>
         <span class="modal-tag">Canon AE-1 Program</span>
         <span class="modal-tag">Minolta Explorer Freedom Zoom</span>
+        <span class="modal-tag">Canon EOS R50</span>
         <span class="modal-tag">Adobe Lightroom</span>
-        <span class="modal-tag">Digital</span>
       </div>
-      <div style="font-family:var(--font-head);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:0.85rem;">Before &amp; After — Lightroom Edits</div>
+
+      <!-- Concert Photography: slideshow album -->
+      <div class="photo-section-title">Concert Photography</div>
+      <p class="photo-section-intro">
+        <strong>Hot Mess</strong> live at <strong>Cactus Club</strong> in Milwaukee, Wisconsin — October 17, 2026.
+        Browse the album with the arrows, the dots below, a swipe, or your keyboard's arrow keys.
+      </p>
+      <div class="album" id="concert-album">
+        <div class="slideshow">
+          <div class="slideshow-track">
+            <figure class="slideshow-slide active">
+              <img src="images/photography/concert/hotmess-cactus-club-1.jpg" alt="Bassist pointing into the crowd under green stage light at Cactus Club" loading="lazy">
+              <figcaption><strong>Call-out</strong> — The bassist points into the crowd under green stage lighting, with the venue's striped mural behind him.</figcaption>
+            </figure>
+            <figure class="slideshow-slide" aria-hidden="true">
+              <img src="images/photography/concert/hotmess-cactus-club-2.jpg" alt="Bassist playing under magenta stage lights" loading="lazy">
+              <figcaption><strong>In the Pink</strong> — Magenta stage wash over the bassist and the black-and-white wave mural.</figcaption>
+            </figure>
+            <figure class="slideshow-slide" aria-hidden="true">
+              <img src="images/photography/concert/hotmess-cactus-club-3.jpg" alt="Black-and-white photo of the bassist mid-song" loading="lazy">
+              <figcaption><strong>Mid-Song</strong> — A black-and-white frame of the bassist locked into the performance.</figcaption>
+            </figure>
+            <figure class="slideshow-slide" aria-hidden="true">
+              <img src="images/photography/concert/hotmess-cactus-club-4.jpg" alt="Performer's raised arm beneath a hanging PA speaker" loading="lazy">
+              <figcaption><strong>Under the Speaker</strong> — A raised arm framed beneath a hanging PA speaker, the stage backdrop soft in the background.</figcaption>
+            </figure>
+          </div>
+          <button class="slideshow-btn prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="slideshow-btn next" type="button" aria-label="Next photo">›</button>
+          <div class="slideshow-counter">1 / 4</div>
+        </div>
+        <p class="slideshow-caption" aria-live="polite"></p>
+        <div class="slideshow-dots"></div>
+      </div>
+
+      <!-- Digital: Canon EOS R50 -->
+      <div class="photo-section-title divided">Digital Photography</div>
+      <p class="photo-section-intro">
+        Street, architecture and still-life work around Milwaukee, shot on a Canon EOS R50 and edited in Adobe Lightroom,
+        plus one experiment on iPhone.
+      </p>
+      <div class="photo-grid">
+        <div class="modal-gallery-item">
+          <img src="images/photography/fog-night-street.jpg" alt="Streetlights glowing through fog on a residential street at night" loading="lazy">
+          <div class="img-label"><strong>Foggy Night, Milwaukee</strong> — Streetlights glowing through dense fog on a residential block during a foggy week in Milwaukee.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/fog-night-one-way.jpg" alt="One-way and stop signs silhouetted against a foggy streetlight" loading="lazy">
+          <div class="img-label"><strong>One Way</strong> — A tighter frame of the same fog-bound intersection, with the stop sign silhouetted against the streetlight.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/fog-night-tree.jpg" alt="Tree trunk silhouetted against a foggy streetlight" loading="lazy">
+          <div class="img-label"><strong>Under the Streetlight</strong> — A tree trunk splits the glow of a streetlight as fog settles over parked cars.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/fog-downtown-skyline.jpg" alt="Downtown Milwaukee towers disappearing into fog, black and white" loading="lazy">
+          <div class="img-label"><strong>Skyline in the Clouds</strong> — Downtown Milwaukee's towers disappearing into low-hanging fog, seen from the freeway. Converted to black and white.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/fog-railroad-bridge.jpg" alt="Steel truss railroad swing bridge in morning haze" loading="lazy">
+          <div class="img-label"><strong>Swing Bridge in the Fog</strong> — A riveted steel railroad swing bridge in soft morning haze, with apartment buildings fading into the fog behind it.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/amfam-field-record-day.jpg" alt="Upper-deck view of a Brewers game at American Family Field" loading="lazy">
+          <div class="img-label"><strong>American Family Field</strong> — The view from the upper deck on the day the Milwaukee Brewers broke their franchise record of 103 wins in a season.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/amfam-field-1980s.jpg" alt="American Family Field with a warm, faded retro color grade" loading="lazy">
+          <div class="img-label"><strong>1980s Vibe</strong> — A Brewers game at American Family Field, color graded for a warm, faded, 1980s feel.
+            <span class="photo-meta">Canon EOS R50</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/angel-statue.jpg" alt="Bronze angel statue against soft background bokeh" loading="lazy">
+          <div class="img-label"><strong>Backyard Angel</strong> — A bronze garden angel in my parents' backyard, isolated with a shallow depth of field.
+            <span class="photo-meta">Canon EOS R50 · RF 50mm f/1.8 STM · 50mm · f/2.8 · 1/500 s · ISO 320 · Edited in Adobe Lightroom</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/art-studio-window.jpg" alt="Golden-hour light through an art studio window with plants and smokestacks outside" loading="lazy">
+          <div class="img-label"><strong>Inside the Studio</strong> — Golden-hour light through the window of artist Gianna Friedl's studio, with the city's smokestacks beyond the glass.
+            <span class="photo-meta">Canon EOS R50 · Edited in Adobe Lightroom</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/abandoned-building-floor.jpg" alt="Collapsed floorboards and exposed beams in an abandoned building" loading="lazy">
+          <div class="img-label"><strong>Investigation Site</strong> — Collapsed floorboards and exposed beams inside an abandoned building — a scene that could pass for a crime scene from a Batman film.
+            <span class="photo-meta">Canon EOS R50 · Edited in Adobe Lightroom</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/industrial-interior-dazz.jpg" alt="Dim industrial interior with bright windows and scattered lumber" loading="lazy">
+          <div class="img-label"><strong>Industrial Interior</strong> — An experiment with the Dazz Cam app's film-emulation filters inside an industrial space.
+            <span class="photo-meta">iPhone 18 Pro with a Dazz Cam filter · 35mm equiv. · f/1.8 · 1/888 s · ISO 640</span></div>
+        </div>
+      </div>
+
+      <div class="photo-section-title divided">Before &amp; After — Lightroom Edits</div>
       <div class="photo-grid">
 
         <div class="modal-gallery-item">
@@ -1523,8 +1745,28 @@
 
       </div>
 
-      <div style="margin-top:0.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-family:var(--font-head);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:0.85rem;">More Photography</div>
+      <div class="photo-section-title divided">35mm Film</div>
       <div class="photo-grid">
+        <div class="modal-gallery-item">
+          <img src="images/photography/lighthouse-kodak-gold.jpg" alt="Low-angle view of a white lighthouse against a blue sky" loading="lazy">
+          <div class="img-label"><strong>The Ominous Lighthouse</strong> — Looking up at a lighthouse tower against a heavy blue sky.
+            <span class="photo-meta">Canon AE-1 Program · Kodak Gold 200 · Edited in Adobe Lightroom</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/los-angeles-canyon-film.jpg" alt="Hills outside Los Angeles framed through a concrete opening" loading="lazy">
+          <div class="img-label"><strong>Los Angeles</strong> — The hills around Los Angeles framed through a concrete opening, from a trip to LA. Unedited scan.
+            <span class="photo-meta">Minolta Explorer Freedom Zoom · Fuji 400 · Unedited</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/lambeau-draft-film.jpg" alt="Rows of portable restrooms under green-tinted floodlights at night" loading="lazy">
+          <div class="img-label"><strong>Lambeau Field, 2025 NFL Draft</strong> — Rows of portable restrooms glowing under floodlights outside Lambeau Field during the 2025 NFL Draft in Green Bay.
+            <span class="photo-meta">Minolta 35mm point-and-shoot</span></div>
+        </div>
+        <div class="modal-gallery-item">
+          <img src="images/photography/work-street-film.jpg" alt="Quiet tree-lined street in early autumn" loading="lazy">
+          <div class="img-label"><strong>Work Street</strong> — A quiet, tree-lined street on an early-autumn afternoon.
+            <span class="photo-meta">Minolta Explorer Freedom Zoom · Kodak UltraMax 400</span></div>
+        </div>
         <div class="modal-gallery-item">
           <img src="images/photography/57720655.jpg" alt="Portrait" loading="lazy">
           <div class="img-label">Canon AE-1 Program — FUJIFILM 400 Color Negative Film (35mm)</div>
@@ -1610,6 +1852,59 @@
         document.body.style.overflow = '';
       });
     }
+    // Arrow keys browse a slideshow album inside the open modal
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const album = document.querySelector('.modal-overlay.active .album');
+      if (album && album.step) album.step(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  // Slideshow albums (e.g. Concert Photography)
+  document.querySelectorAll('.album').forEach(album => {
+    const slides = Array.from(album.querySelectorAll('.slideshow-slide'));
+    const caption = album.querySelector('.slideshow-caption');
+    const counter = album.querySelector('.slideshow-counter');
+    const dotsWrap = album.querySelector('.slideshow-dots');
+    let current = 0;
+
+    const dots = slides.map((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slideshow-dot';
+      dot.setAttribute('aria-label', `Show photo ${i + 1} of ${slides.length}`);
+      dot.addEventListener('click', () => show(i));
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((slide, j) => {
+        slide.classList.toggle('active', j === current);
+        slide.setAttribute('aria-hidden', j === current ? 'false' : 'true');
+      });
+      dots.forEach((dot, j) => dot.classList.toggle('active', j === current));
+      const fig = slides[current].querySelector('figcaption');
+      caption.innerHTML = fig ? fig.innerHTML : '';
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+    album.step = delta => show(current + delta);
+
+    album.querySelector('.slideshow-btn.prev').addEventListener('click', () => show(current - 1));
+    album.querySelector('.slideshow-btn.next').addEventListener('click', () => show(current + 1));
+
+    // Swipe support on touch screens
+    const track = album.querySelector('.slideshow-track');
+    let startX = null;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    show(0);
   });
 </script>
 </body>
